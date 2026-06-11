@@ -3,98 +3,406 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Psst...</title>
+<title>Cube de Hormigón — Vertraulich</title>
+<link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Courier+Prime:wght@400;700&family=Spectral:ital@0;1&display=swap" rel="stylesheet">
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400&display=swap');
-
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-
-  body {
-    font-family: 'Inter', sans-serif;
-    font-weight: 300;
-    background: #1a1016;
-    color: #f0e6e0;
-    min-height: 100vh;
-    overflow: hidden;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+  :root{
+    --paper:#efe7d3; --paper2:#e6dcc2; --ink:#2a2520; --faded:#6b6253;
+    --red:#9e2b25; --redink:#a83232; --stamp:#7a1f1a; --line:#c9bd9e;
+    --accent:#3c5a47; --ok:#3c5a47; --bad:#9e2b25;
   }
-
-  body::before {
-    content: '';
-    position: fixed;
-    top: 0; left: 0; right: 0; bottom: 0;
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{
     background:
-      radial-gradient(ellipse at 20% 50%, rgba(120, 40, 60, .25) 0%, transparent 60%),
-      radial-gradient(ellipse at 80% 20%, rgba(160, 80, 60, .15) 0%, transparent 50%),
-      radial-gradient(ellipse at 50% 80%, rgba(90, 30, 70, .2) 0%, transparent 50%);
-    z-index: 0;
-    animation: bgShift 12s ease-in-out infinite alternate;
+      repeating-linear-gradient(0deg, transparent, transparent 27px, rgba(120,100,70,.05) 28px),
+      radial-gradient(900px 500px at 80% -5%, #f4eeda 0%, var(--paper) 55%);
+    color:var(--ink);
+    font-family:"Spectral",Georgia,serif; line-height:1.65;
+    padding:0 0 90px;
   }
+  body::before{
+    content:""; position:fixed; inset:0; pointer-events:none; z-index:0;
+    background:
+      radial-gradient(120px 120px at 12% 20%, rgba(110,80,40,.10), transparent 70%),
+      radial-gradient(90px 90px at 90% 60%, rgba(110,80,40,.08), transparent 70%),
+      radial-gradient(140px 90px at 30% 88%, rgba(110,80,40,.07), transparent 70%);
+  }
+  .wrap{max-width:760px; margin:0 auto; padding:0 20px; position:relative; z-index:1}
 
-  @keyframes bgShift {
-    0%   { opacity: .7; }
-    100% { opacity: 1; }
+  header{padding:46px 0 8px; text-align:center; position:relative}
+  .classif{
+    font-family:"Special Elite",monospace; color:var(--stamp);
+    border:3px double var(--stamp); display:inline-block; padding:4px 18px;
+    transform:rotate(-3deg); letter-spacing:3px; font-size:14px;
+    box-shadow:0 1px 0 rgba(0,0,0,.05);
   }
+  header h1{
+    font-family:"Special Elite",monospace; font-size:clamp(26px,5.5vw,46px);
+    margin:18px 0 4px; letter-spacing:4px;
+  }
+  .sub{font-family:"Courier Prime",monospace; color:var(--faded); font-size:13px; letter-spacing:2px}
+  .brief{ font-style:italic; color:#403a30; max-width:600px; margin:18px auto 0; font-size:17px; }
+  hr.rule{border:none; border-top:1px solid var(--line); margin:30px 0}
 
-  .container {
-    position: relative;
-    z-index: 1;
-    text-align: center;
-    padding: 2rem;
-    animation: fadeUp 1.2s ease-out both;
+  .folder{
+    background:linear-gradient(180deg,var(--paper),var(--paper2));
+    border:1px solid var(--line); border-radius:3px;
+    padding:30px 32px 26px; margin:30px 0; position:relative;
+    box-shadow:0 14px 34px rgba(60,45,20,.18), inset 0 0 60px rgba(255,255,255,.25);
   }
+  .folder::before{
+    content:attr(data-tab);
+    position:absolute; top:-15px; left:26px;
+    background:var(--accent); color:#f2ecdb; font-family:"Courier Prime",monospace;
+    font-size:12px; letter-spacing:2px; padding:5px 16px; border-radius:4px 4px 0 0;
+    box-shadow:0 3px 8px rgba(0,0,0,.2);
+  }
+  .folder.sealed::after{
+    content:"GESPERRT — VORHERIGE AKTE LÖSEN";
+    position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+    font-family:"Special Elite",monospace; color:var(--stamp); font-size:16px;
+    letter-spacing:2px; border:3px dashed var(--stamp); border-radius:3px;
+    background:rgba(238,230,210,.86); transform:rotate(-1.5deg); text-align:center; padding:0 20px;
+  }
+  .folder.sealed .inner{filter:blur(4px); opacity:.5; pointer-events:none}
 
-  @keyframes fadeUp {
-    from { opacity: 0; transform: translateY(40px); }
-    to   { opacity: 1; transform: translateY(0); }
+  h2{font-family:"Special Elite",monospace; font-size:21px; margin:.1em 0 .5em; letter-spacing:1px}
+  .memo{
+    font-family:"Courier Prime",monospace; background:rgba(255,253,245,.55);
+    border-left:4px solid var(--accent); padding:14px 16px; margin:16px 0;
+    white-space:pre-line; font-size:15px;
   }
+  .stamp-no{
+    display:inline-block; font-family:"Special Elite",monospace; color:var(--stamp);
+    border:3px double var(--stamp); padding:6px 16px; transform:rotate(-2deg);
+    font-size:26px; letter-spacing:6px; margin:6px 0;
+  }
+  details{margin-top:8px}
+  summary{cursor:pointer; color:var(--accent); font-family:"Courier Prime",monospace; font-size:13px}
+  .hint{color:var(--faded); font-size:14px; margin-top:8px; font-style:italic}
 
-  .icon {
-    font-size: 4rem;
-    margin-bottom: 1.5rem;
-    animation: wiggle 2.5s ease-in-out infinite;
-  }
+  .mono{font-family:"Courier Prime",monospace}
+  code{font-family:"Courier Prime",monospace; background:rgba(60,90,71,.12); padding:2px 7px; border-radius:3px; color:#2c4536}
 
-  @keyframes wiggle {
-    0%, 100% { transform: rotate(0deg); }
-    25% { transform: rotate(-8deg); }
-    75% { transform: rotate(8deg); }
-  }
+  .swatch{display:inline-block; width:120px; height:46px; border-radius:4px; border:2px solid #0003; vertical-align:middle; margin:4px 0}
 
-  h1 {
-    font-family: 'Playfair Display', serif;
-    font-size: clamp(1.8rem, 5vw, 3rem);
-    font-weight: 700;
-    line-height: 1.3;
-    max-width: 600px;
-    background: linear-gradient(135deg, #f0e6e0, #d4a0a0, #f0e6e0);
-    background-size: 200% 200%;
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    animation: shimmer 4s ease-in-out infinite;
-  }
+  .people{display:flex; gap:10px; flex-wrap:wrap; margin:12px 0}
+  .person{font-family:"Courier Prime",monospace; background:rgba(255,253,245,.6);
+    border:1px dashed var(--line); border-radius:4px; padding:9px 14px; font-size:15px}
+  .person b{color:var(--red); font-size:17px}
 
-  @keyframes shimmer {
-    0%, 100% { background-position: 0% 50%; }
-    50% { background-position: 100% 50%; }
+  .field-row{display:flex; gap:12px; align-items:center; flex-wrap:wrap; margin-top:6px}
+  input[type=text]{
+    background:#fbf7ec; border:1px solid var(--line); color:var(--ink);
+    font-family:"Special Elite",monospace; padding:10px 12px; border-radius:3px;
+    font-size:20px; text-align:center; width:130px; letter-spacing:4px;
   }
+  input.ok{border-color:var(--ok); box-shadow:0 0 0 2px rgba(60,90,71,.25)}
+  input.bad{border-color:var(--bad); box-shadow:0 0 0 2px rgba(158,43,37,.2)}
+  .coordline{display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin:6px 0}
+  .coordline label{font-family:"Courier Prime",monospace; font-size:14px; min-width:175px; color:var(--faded)}
+  .coordline input{width:78px}
+  .digits{display:flex; gap:10px; margin:18px 0}
+  .digits input{width:58px; font-size:26px; letter-spacing:0}
 
-  .sub {
-    margin-top: 1.2rem;
-    font-family: 'Playfair Display', serif;
-    font-style: italic;
-    font-size: clamp(.95rem, 2vw, 1.2rem);
-    color: #c9a0a0;
+  .ok-msg{color:var(--ok); font-weight:700; font-family:"Courier Prime",monospace; font-size:14px}
+  .pending{color:var(--faded); font-family:"Courier Prime",monospace; font-size:13px}
+
+  .progress{height:8px; background:rgba(120,100,70,.15); overflow:hidden; margin:6px 0 18px; border:1px solid var(--line)}
+  .progress span{display:block; height:100%; width:0; background:var(--accent); transition:width .4s}
+  .progress-label{font-family:"Courier Prime",monospace; font-size:12px; color:var(--faded); letter-spacing:1px}
+
+  .check-row{margin:18px 0 8px}
+  .check-btn{
+    font-family:"Special Elite",monospace; font-size:15px; letter-spacing:2px;
+    color:#f2ecdb; background:var(--accent); border:none; border-radius:4px;
+    padding:12px 22px; cursor:pointer; box-shadow:0 4px 10px rgba(0,0,0,.2);
+    transition:transform .08s, background .2s;
   }
+  .check-btn:hover{transform:translateY(-1px)}
+  .check-btn:active{transform:translateY(1px)}
+  .check-btn.err{background:var(--bad)}
+  .check-btn.good{background:var(--ok)}
+
+  /* Fehler: Schütteln + Rotblitz der ganzen Akte */
+  @keyframes shake{
+    0%,100%{transform:translateX(0)}
+    10%,30%,50%,70%,90%{transform:translateX(-9px)}
+    20%,40%,60%,80%{transform:translateX(9px)}
+  }
+  @keyframes redflash{
+    0%{box-shadow:0 14px 34px rgba(60,45,20,.18), inset 0 0 60px rgba(255,255,255,.25)}
+    25%,75%{box-shadow:0 0 0 4px var(--bad), 0 0 40px rgba(158,43,37,.7), inset 0 0 80px rgba(158,43,37,.35)}
+    100%{box-shadow:0 14px 34px rgba(60,45,20,.18), inset 0 0 60px rgba(255,255,255,.25)}
+  }
+  .folder.wrong{animation:shake .5s ease, redflash .9s ease}
+  .err-banner{
+    display:none; font-family:"Special Elite",monospace; color:#fff; background:var(--bad);
+    border:2px solid #5c1714; padding:12px 16px; border-radius:4px; margin:12px 0;
+    letter-spacing:1px; text-align:center; font-size:16px;
+  }
+  .err-banner.show{display:block; animation:shake .5s ease}
+
+  footer{font-family:"Courier Prime",monospace; text-align:center; color:var(--faded); font-size:11px; margin-top:36px; letter-spacing:2px}
 </style>
 </head>
 <body>
-  <div class="container">
-    <div class="icon">&#9203;</div>
-    <h1>Schade, noch zu fr&uuml;h!</h1>
-    <p class="sub">Komm wieder, wenn die Flitterwochen vorbei sind.</p>
+<div class="wrap">
+
+  <header>
+    <div class="classif">⚑ STRENG VERTRAULICH ⚑</div>
+    <h1>CUBE&nbsp;DE&nbsp;HORMIGÓN</h1>
+    <div class="sub">DOSSIER NR. 29 — NUR FÜR DIE AUGEN VON MARTIN</div>
+    <p class="brief">Martin — du hast es endlich und sicher legal geschafft, den Cube zu knacken. Herzlichen Glückwunsch. Ab jetzt wird es komplexer. Man hat uns versichert, dass du zu den klügsten Köpfen zählst, die uns zur Verfügung stehen. Beweise es. Drei Akten liegen vor dir. <b>Löse sie der Reihe nach.</b> Zuerst der Ort — denn ohne ihn nützt dir kein Code. Stehst du erst einmal richtig, siehst du das Übrige mit eigenen Augen.</p>
+    <div class="progress-label" id="plabel">FORTSCHRITT 0 %</div>
+    <div class="progress"><span id="bar"></span></div>
+  </header>
+
+  <hr class="rule">
+
+  <!-- ============ AKTE A: DER ORT ============ -->
+  <div class="folder" data-tab="AKTE A · STANDORT">
+    <div class="inner">
+      <h2>Wohin du musst</h2>
+      <p>Wir nennen dir keinen Namen, keinen Platz, kein Bauwerk — nur Koordinaten. Doch ganz so einfach machen wir es dir nicht: vier Werte fehlen. Jeder ergibt sich aus einer Aufgabe. Manche verlangen Rechnung, einer eine Farbe, und einige Pokémon-Trainer dürften im Vorteil sein.</p>
+
+      <div class="memo"><b>NÖRDLICHE BREITE</b>   52°  30′  [ A ]″  N
+<b>ÖSTLICHE LÄNGE</b>     13°  [ B ]′  [ C ]″  O
+
+  [ A ]  Eine Farbe verrät dich. Ein Hex-Farbcode
+         besteht aus drei Paaren: RR GG BB.
+         Rechne die Hexazahl des Rot-Anteils
+         in eine Dezimalzahl um.</div>
+      <span class="swatch" style="background:#13A2F0"></span> <code>#13A2F0</code>
+
+      <div class="memo">  [ B ]  Subtrahiere von der Pokédex-Nummer des
+         gelben Donner-Nagers (Generation I) die
+         Nummer der Feuer-Echse, mit der die roten
+         Editionen starten — und addiere 1.</div>
+
+      <div class="memo">  [ C ]  Wandere hinter das Komma der Kreiszahl π
+         und lies die 6. und 7. Nachkommastelle ab.
+         Beide Ziffern nebeneinander ergeben deine Zahl.</div>
+
+      <p>Trage die drei errechneten Zahlen ein:</p>
+      <div class="coordline">
+        <label>Breite — Sekunden (A):</label>
+        <input type="text" maxlength="2" id="a" data-ans="19" inputmode="numeric" placeholder="A">
+      </div>
+      <div class="coordline">
+        <label>Länge — Minuten (B):</label>
+        <input type="text" maxlength="2" id="b" data-ans="22" inputmode="numeric" placeholder="B">
+      </div>
+      <div class="coordline">
+        <label>Länge — Sekunden (C):</label>
+        <input type="text" maxlength="2" id="c" data-ans="26" inputmode="numeric" placeholder="C">
+      </div>
+
+      <div class="check-row">
+        <button type="button" id="checkOrt" class="check-btn">KOORDINATEN PRÜFEN</button>
+      </div>
+      <div id="ortBanner" class="err-banner">✖ KOORDINATEN FALSCH — BEWIRB DICH BITTE WOANDERS</div>
+      <div id="ortMsg" class="pending">Trage A, B und C ein und drücke „Koordinaten prüfen".</div>
+
+      <div class="memo" style="margin-top:20px"><b>DIE HÖHE — DER LETZTE KNIFF</b>
+Selbst wenn du den Punkt erreichst: das Gesuchte liegt nicht zu ebener Erde.
+Es ruht <b>[ H ]</b> Meter über dem Boden — und [ H ] ist die Pokédex-Nummer
+des rundlichen, rosa Ballons, der seine Gegner in den Schlaf singt,
+in seiner zweiten, aufgeblähten Form (nach Einsatz eines Mondsteins).
+Du musst also hinauf. Wie — das erkennst du an Ort und Stelle.</div>
+    </div>
   </div>
+
+  <!-- ============ AKTE B: DAS FACH ============ -->
+  <div class="folder sealed" data-tab="AKTE B · BEHÄLTNIS" id="folderB">
+    <div class="inner">
+      <h2>Welches Behältnis</h2>
+      <p>Du stehst nun am richtigen Ort, vierzig Meter über dem Boden. Vor dir eine Wand voller verschlossener Fächer. Eines davon gehört dir. Welches?</p>
+      <div class="memo"><b>DAS FACH</b>
+Welche Pokédex-Nummer trägt das giftige Hasenwesen
+mit dem weiblichen Symbol im Namen —
+jenes, das in der Reihenfolge direkt VOR Nidorina steht
+und den Beginn ihrer Entwicklungslinie bildet?
+Diese Nummer ist deine Fachnummer.
+Gegenprobe: Es ist eine Primzahl.</div>
+      <div class="field-row">
+        <input type="text" maxlength="2" id="fach" data-ans="29" inputmode="numeric" placeholder="––">
+        <span id="fachMsg" class="pending">Fachnummer eingeben…</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ AKTE C: DER CODE ============ -->
+  <div class="folder sealed" data-tab="AKTE C · ZAHLENSCHLOSS" id="folderC">
+    <div class="inner">
+      <h2>Der vierstellige Code</h2>
+      <p>Das Fach trägt ein Zahlenschloss. Der Code steckt in den Lebensjahren dreier Personen, die du kennst. Wir nennen sie nur bei ihren Kürzeln — ihr Alter musst du selbst wissen.</p>
+      <div class="people">
+        <span class="person"><b>B</b></span>
+        <span class="person"><b>A</b></span>
+        <span class="person"><b>BB</b></span>
+      </div>
+
+      <div class="memo"><b>ZIFFER ①</b>
+Nimm das Alter von B und streiche die hintere Ziffer.
+Was vorne stehen bleibt, ist deine erste Codeziffer.</div>
+
+      <div class="memo"><b>ZIFFER ②</b>
+Nimm das Alter von BB und addiere seine beiden Ziffern.
+Bleibt das Ergebnis zweistellig, addiere erneut, bis nur eine Ziffer übrig ist.</div>
+
+      <div class="memo"><b>ZIFFER ③</b>
+Wie viele Jahre liegen zwischen BB und A?
+Teile diesen Abstand durch ALLE Himmelsrichtungen, ALLE.</div>
+
+      <div class="memo"><b>ZIFFER ④</b>
+Wie viele Jahre liegen zwischen A und B?
+Bilde davon die Quersumme.</div>
+
+      <div class="digits">
+        <input type="text" maxlength="1" id="d1" data-ans="4" inputmode="numeric">
+        <input type="text" maxlength="1" id="d2" data-ans="3" inputmode="numeric">
+        <input type="text" maxlength="1" id="d3" data-ans="2" inputmode="numeric">
+        <input type="text" maxlength="1" id="d4" data-ans="1" inputmode="numeric">
+      </div>
+      <div id="codeMsg" class="pending">Vier Ziffern eingeben…</div>
+    </div>
+  </div>
+
+  <footer>EIGENTUM DES AUFTRAGGEBERS · NACH GEBRAUCH ZU VERNICHTEN · HORMIGÓN-29</footer>
+
+</div>
+
+<script>
+  const a = document.getElementById('a');
+  const b = document.getElementById('b');
+  const c = document.getElementById('c');
+  const fach = document.getElementById('fach');
+  const digits = ['d1','d2','d3','d4'];
+  let ortConfirmed = false;
+
+  // --- Audio (Web Audio API, keine externen Dateien) ---
+  let audioCtx;
+  function beep(freqs, type, dur){
+    try{
+      audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+      const now = audioCtx.currentTime;
+      freqs.forEach((f,i)=>{
+        const o = audioCtx.createOscillator();
+        const g = audioCtx.createGain();
+        o.type = type; o.frequency.value = f;
+        const t0 = now + i*dur;
+        g.gain.setValueAtTime(0.0001, t0);
+        g.gain.exponentialRampToValueAtTime(0.35, t0+0.02);
+        g.gain.exponentialRampToValueAtTime(0.0001, t0+dur);
+        o.connect(g); g.connect(audioCtx.destination);
+        o.start(t0); o.stop(t0+dur);
+      });
+    }catch(e){}
+  }
+  function errorSound(){ beep([220,160,110], 'sawtooth', 0.18); }   // tiefes, schroffes Absacken
+  function successSound(){ beep([523,659,784], 'sine', 0.13); }     // heller Aufstieg
+
+  function mark(el){
+    const ok = el.value.trim() === el.dataset.ans;
+    el.classList.toggle('ok', ok);
+    el.classList.toggle('bad', el.value.trim()!=='' && !ok);
+    return ok;
+  }
+
+  function refresh(){
+    // Felder optisch markieren (ohne Akte zu entsiegeln)
+    mark(a); mark(b); mark(c);
+    document.getElementById('folderB').classList.toggle('sealed', !ortConfirmed);
+
+    const fachOk = fach.value.trim() === fach.dataset.ans;
+    fach.classList.toggle('ok', fachOk);
+    fach.classList.toggle('bad', fach.value.trim()!=='' && !fachOk);
+    document.getElementById('fachMsg').innerHTML = (ortConfirmed && fachOk)
+      ? '<span class="ok-msg">✔ Fach bestimmt. Akte C entsiegelt.</span>'
+      : '<span class="pending">Fachnummer eingeben…</span>';
+    document.getElementById('folderC').classList.toggle('sealed', !(ortConfirmed && fachOk));
+
+    let codeOk = true, codeStr = '';
+    digits.forEach(id=>{
+      const el = document.getElementById(id);
+      const v = el.value.trim();
+      if(v === el.dataset.ans){ el.classList.add('ok'); el.classList.remove('bad'); }
+      else { codeOk = false; if(v!=='') el.classList.add('bad'); el.classList.remove('ok'); }
+      codeStr += (v || '·');
+    });
+    document.getElementById('codeMsg').innerHTML = (ortConfirmed && fachOk && codeOk)
+      ? '<span class="ok-msg">✔ Code vollständig: '+codeStr+' — öffne Fach 29.</span>'
+      : '<span class="pending">Vier Ziffern eingeben…</span>';
+
+    let solved = 0;
+    if(ortConfirmed) solved++;
+    if(ortConfirmed && fachOk) solved++;
+    if(ortConfirmed && fachOk && codeOk) solved++;
+    const pct = Math.round(solved/3*100);
+    document.getElementById('bar').style.width = pct+'%';
+    document.getElementById('plabel').textContent = 'FORTSCHRITT '+pct+' %';
+  }
+
+  // --- Prüf-Button Koordinaten ---
+  const checkBtn = document.getElementById('checkOrt');
+  const folderA = document.querySelector('.folder[data-tab="AKTE A · STANDORT"]');
+  const banner = document.getElementById('ortBanner');
+  const ortMsg = document.getElementById('ortMsg');
+
+  checkBtn.addEventListener('click', ()=>{
+    const filled = a.value.trim() && b.value.trim() && c.value.trim();
+    const ok = a.value.trim()===a.dataset.ans && b.value.trim()===b.dataset.ans && c.value.trim()===c.dataset.ans;
+
+    if(ok){
+      ortConfirmed = true;
+      banner.classList.remove('show');
+      checkBtn.classList.remove('err'); checkBtn.classList.add('good');
+      checkBtn.textContent = '✔ STANDORT BESTÄTIGT';
+      ortMsg.innerHTML = '<span class="ok-msg">✔ Standort bestätigt: 52°30′19″N 13°22′26″O. Akte B entsiegelt.</span>';
+      successSound();
+      refresh();
+    } else {
+      ortConfirmed = false;
+      checkBtn.classList.remove('good'); checkBtn.classList.add('err');
+      checkBtn.textContent = 'KOORDINATEN PRÜFEN';
+      banner.textContent = filled
+        ? '✖ KOORDINATEN FALSCH — BEWIRB DICH BITTE WOANDERS'
+        : '✖ KOORDINATEN UNVOLLSTÄNDIG — A, B UND C AUSFÜLLEN';
+      banner.classList.add('show');
+      ortMsg.innerHTML = '<span class="pending">Prüfe deine Aufgaben A, B und C erneut.</span>';
+      // optisch: Akte schütteln + rot blitzen
+      folderA.classList.remove('wrong'); void folderA.offsetWidth; // reflow → Animation neu
+      folderA.classList.add('wrong');
+      errorSound();
+      refresh();
+    }
+  });
+
+  // Tippen setzt eine bestätigte Koordinate zurück und räumt Fehlerzustand auf
+  [a,b,c].forEach(el=>{
+    el.addEventListener('input', e=>{
+      e.target.value = e.target.value.replace(/[^0-9]/g,'');
+      ortConfirmed = false;
+      banner.classList.remove('show');
+      checkBtn.classList.remove('err','good');
+      checkBtn.textContent = 'KOORDINATEN PRÜFEN';
+      ortMsg.innerHTML = '<span class="pending">Trage A, B und C ein und drücke „Koordinaten prüfen".</span>';
+      refresh();
+    });
+  });
+  folderA.addEventListener('animationend', ()=> folderA.classList.remove('wrong'));
+
+  [fach].forEach(el=>{
+    el.addEventListener('input', e=>{ e.target.value = e.target.value.replace(/[^0-9]/g,''); refresh(); });
+  });
+  digits.forEach(id=>{
+    document.getElementById(id).addEventListener('input', e=>{
+      e.target.value = e.target.value.replace(/[^0-9]/g,''); refresh();
+    });
+  });
+  refresh();
+</script>
 </body>
 </html>
